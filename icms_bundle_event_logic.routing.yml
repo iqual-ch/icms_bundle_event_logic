@@ -32,8 +32,7 @@ icms_bundle_event_logic.registrations_export:
       node:
         type: entity:node
 
-# The CSV of whatever the results screen is currently showing. Same path the
-# berna1881v2 project already uses, so its own route becomes redundant.
+# The CSV of whatever the results screen is currently showing.
 # @see \Drupal\icms_bundle_event_logic\Controller\EventRegistrationsController::csv
 icms_bundle_event_logic.event_registrations_csv:
   path: '/node/{node}/webform/results/csv'
