@@ -39,7 +39,7 @@ class IcmsEventCalendarExtension extends SdlSchemaExtensionPluginBase {
     $registry->addFieldResolver(
       'Query',
       'eventCalendarSettings',
-      $builder->callback(fn () => \Drupal::config('icms_bundle_event_logic.calendar_settings'))
+      $builder->produce('icms_event_calendar_settings')
     );
 
     $defaults = [
@@ -52,7 +52,10 @@ class IcmsEventCalendarExtension extends SdlSchemaExtensionPluginBase {
       $registry->addFieldResolver(
         'EventCalendarSettings',
         $field,
-        $builder->callback(fn ($config) => $config->get($key) ?? $default)
+        $builder->produce('icms_event_calendar_setting')
+          ->map('settings', $builder->fromParent())
+          ->map('key', $builder->fromValue($key))
+          ->map('default', $builder->fromValue($default))
       );
     }
   }

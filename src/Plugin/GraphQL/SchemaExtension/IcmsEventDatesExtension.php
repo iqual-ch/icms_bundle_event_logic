@@ -6,7 +6,6 @@ use Drupal\graphql\GraphQL\ResolverBuilder;
 use Drupal\graphql\GraphQL\ResolverRegistryInterface;
 use Drupal\graphql\Plugin\GraphQL\SchemaExtension\SdlSchemaExtensionPluginBase;
 use Drupal\graphql_core_schema\TypeAwareSchemaExtensionInterface;
-use Drupal\smart_date\Plugin\Field\FieldType\SmartDateItem;
 use GraphQL\Language\Source;
 
 /**
@@ -59,9 +58,9 @@ class IcmsEventDatesExtension extends SdlSchemaExtensionPluginBase implements Ty
       'FieldItemTypeSmartdate',
       'endFormatted',
       $builder->produce('formatted_date')
-        ->map('timestamp', $builder->callback(
-          fn (SmartDateItem $item) => $item->end_value !== NULL ? (int) $item->end_value : NULL
-        ))
+        ->map('timestamp', $builder->produce('icms_smartdate_end_timestamp')
+          ->map('item', $builder->fromParent())
+        )
         ->map('format', $builder->fromArgument('format'))
         ->map('drupalDateFormat', $builder->fromArgument('drupalDateFormat'))
     );
