@@ -683,3 +683,21 @@ function icms_bundle_event_logic_update_9015() {
   $display->setComponent('field_icms_coordinates', $component)->save();
   return (string) new TranslatableMarkup('The event occurrence map now sets the coordinates from a geocoder result.');
 }
+
+/**
+ * Add the "Number of teasers" field to the event listing layout (ICMS-846).
+ *
+ * Mirrors the recipe. The shared helper lives in icms_core_logic, which every
+ * ICMS site has installed.
+ */
+function icms_bundle_event_logic_update_108001() {
+  \Drupal::moduleHandler()->loadInclude('icms_core_logic', 'install');
+  if (!function_exists('_icms_core_logic_add_teaser_limit')) {
+    return (string) new TranslatableMarkup('Skipped: icms_core_logic is missing the number of teasers helper, update it first.');
+  }
+
+  $messages = _icms_core_logic_add_teaser_limit('icms_layout_event');
+  return $messages
+    ? implode(' ', $messages)
+    : (string) new TranslatableMarkup('The event listing layout already has the number of teasers field.');
+}
